@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZR | Prenda de vestir</title>
+<style>
+:root{--vino:#8d2448;--dorado:#c99a38;--crema:#fbf8f2;--verde:#19c965;--texto:#29231f;--gris:#786c62}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--texto);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#fffdf9;border-bottom:1px solid #eadfd2}
+nav{max-width:1200px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font:bold 26px Georgia;color:var(--vino)}
+.logo small{display:block;font:11px Arial;color:#8b7766}
+nav a{color:var(--texto);text-decoration:none;margin:0 10px;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--vino)}
+nav button,.verde{background:var(--verde);border:0;border-radius:30px;padding:13px 20px;font-weight:bold;color:#073a20}
+.carrito{background:none;border:0;font-weight:bold;font-size:16px}
+.hero{min-height:520px;background:linear-gradient(90deg,#201613dc,#20161377),url('imagen1.jpg') center/cover;display:flex;align-items:center;color:white}
+.hero-contenido{max-width:1150px;margin:auto;padding:65px 24px;width:100%}
+.etiqueta{color:#e5bd59;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font:bold clamp(40px,6vw,68px)/1.05 Georgia;max-width:700px;margin:18px 0}
+.hero p{font-size:17px;line-height:1.7;max-width:600px}
+.boton-vino{background:var(--vino);color:white;border:0;border-radius:30px;padding:14px 22px;font-weight:bold;text-decoration:none;display:inline-block}
+.hero .verde{margin-left:8px}
+section{padding:70px 20px}
+.encabezado{text-align:center;max-width:720px;margin:0 auto 35px}
+.encabezado span{color:var(--vino);font-size:12px;font-weight:bold;letter-spacing:3px}
+.encabezado h2{font:bold clamp(30px,4vw,45px) Georgia;margin:13px 0}
+.encabezado p{color:var(--gris);line-height:1.7}
+.fondo-crema{background:var(--crema)}
+.productos{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.producto{border:1px solid #eadfd2;border-radius:18px;overflow:hidden;background:white;box-shadow:0 12px 30px #35201312}
+.foto{height:290px;position:relative;background:#f4ead6}
+.foto img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.foto label{position:absolute;top:12px;left:12px;background:#fffdf0;padding:7px 11px;border-radius:20px;color:var(--vino);font-size:11px;font-weight:bold}
+.info{padding:16px}
+.info h3{font:bold 19px Georgia;margin:0 0 8px}
+.info p{font-size:13px;color:var(--gris);line-height:1.5;min-height:38px}
+.tallas{font-size:12px;color:var(--gris);margin:10px 0}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.precio{font-weight:bold;color:var(--vino);font-size:17px}
+.agregar{background:var(--vino);color:white;border:0;border-radius:25px;padding:10px 14px;font-weight:bold;font-size:12px}
+.centrado{text-align:center;margin-top:30px}
+.contacto{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{padding:25px;background:var(--crema);border:1px solid #eadfd2;border-radius:18px}
+footer{background:#261b1c;color:white;text-align:center;padding:35px}
+footer strong{color:#e4bd67;font:bold 23px Georgia}
+.whatsapp-fijo{position:fixed;right:22px;bottom:25px;z-index:1000;width:68px;height:68px;border-radius:50%;background:#19c965;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 #19c96588;animation:pulso 1.8s infinite;text-decoration:none;border:3px solid white}
+.whatsapp-fijo svg{width:37px;height:37px;fill:white}
+.whatsapp-fijo:hover{transform:scale(1.12);background:#0eae52}
+@keyframes pulso{0%{box-shadow:0 0 0 0 #19c96599}70%{box-shadow:0 0 0 17px #19c96500}100%{box-shadow:0 0 0 0 #19c96500}}
+.whatsapp-fijo:after{content:"¡Escríbenos!";position:absolute;right:78px;background:#fff;color:#176b39;padding:9px 13px;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap;box-shadow:0 5px 18px #0002}
+.modal-fondo{display:none;position:fixed;inset:0;background:#0009;z-index:2000;align-items:center;justify-content:center;padding:15px}
+.modal-fondo.abierto{display:flex}
+.modal{background:white;border-radius:18px;padding:25px;width:min(620px,100%);max-height:92vh;overflow:auto}
+.modal-cabecera{display:flex;justify-content:space-between;align-items:center}
+.modal h2{font:bold 28px Georgia;margin:0}
+.cerrar{border:0;border-radius:50%;width:35px;height:35px;font-size:22px}
+.formulario{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.completo{grid-column:1/-1}
+.campo label{font-size:12px;font-weight:bold}
+.campo input,.campo select,.campo textarea{width:100%;padding:12px;border:1px solid #dfd2c6;border-radius:9px}
+.enviar{width:100%;padding:15px;background:var(--vino);color:white;border:0;border-radius:25px;font-weight:bold;margin-top:17px}
+.lista-carrito{padding:15px 0;border-top:1px solid #eadfd2}
+.linea-carrito{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}
+@media(max-width:900px){.productos{grid-template-columns:repeat(2,1fr)}nav a{margin:0 5px}}
+@media(max-width:600px){nav{flex-wrap:wrap}nav .enlaces{order:3;width:100%;text-align:center}nav a{font-size:12px;margin:0 5px}.hero{min-height:480px}.hero-contenido{padding:50px 20px}.productos{gap:10px;grid-template-columns:1fr 1fr}.foto{height:210px}.info{padding:11px}.info h3{font-size:16px}.info p{font-size:12px}.agregar{padding:9px}.contacto{grid-template-columns:1fr}.formulario{grid-template-columns:1fr}.campo.completo{grid-column:auto}.whatsapp-fijo{width:60px;height:60px;right:14px;bottom:18px}.whatsapp-fijo:after{font-size:11px;right:68px}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="#inicio" class="logo">ZR <small>prenda de vestir</small></a>
+<div class="enlaces">
+<a href="#inicio">Inicio</a><a href="#vestidos">Vestidos</a>
+<a href="#jabones">Jabones</a><a href="#perfumes">Perfumes</a><a href="#contacto">Contacto</a>
+</div>
+<div>
+<button class="verde" onclick="abrirPedido()">Pedir ahora</button>
+<button class="carrito" onclick="abrirCarrito()">🛒 <span id="contador">0</span></button>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-contenido">
+<div class="etiqueta">✦ VENTA DE VESTIR</div>
+<h1>Prendas de vestir, jabones y perfumes pensados para ti</h1>
+<p>Prendas de vestir en tallas M, G y GG, todas amplias y cómodas. Además, jabones artesanales y perfumes que acompañan tu día.</p>
+<a class="boton-vino" href="#vestidos">Ver los vestidos</a>
+<button class="verde" onclick="abrirPedido()">Pedir por WhatsApp</button>
+</div>
+</section>
+
+<section id="vestidos">
+<div class="encabezado"><span>COLECCIÓN DE VESTIDOS</span><h2>Encuentra tu estilo favorito</h2><p>Descubre nuestros modelos. Las fotos cambian automáticamente para mostrar distintas imágenes de cada prenda.</p></div>
+<div class="productos" id="ropa"></div>
+<div class="centrado"><button class="verde" onclick="abrirPedido()">Consultar tallas por WhatsApp</button> <button class="boton-vino" onclick="abrirCarrito()">Ver mi carrito</button></div>
+</section>
+
+<section class="fondo-crema" id="jabones">
+<div class="encabezado"><span>JABONES BRASILEROS</span><h2>Aromas naturales para tu cuidado diario</h2><p>Opciones para consentirte o regalar.</p></div>
+<div class="productos" id="jabonesLista"></div>
+</section>
+
+<section id="perfumes">
+<div class="encabezado"><span>PERFUMES</span><h2>Fragancias que duran todo el día</h2><p>Desde aromas florales y frescos hasta notas dulces y amaderadas.</p></div>
+<div class="productos" id="perfumesLista"></div>
+</section>
+
+<section class="fondo-crema" id="contacto">
+<div class="encabezado"><span>CONTACTO</span><h2>Estamos para ayudarte</h2><p>Haz tu pedido o escríbenos para consultar tallas, colores y disponibilidad.</p></div>
+<div class="contacto">
+<div class="panel"><h3>Tu próxima compra empieza aquí</h3><p>Agrega productos al carrito y completa el formulario para realizar tu pedido.</p><button class="boton-vino" onclick="abrirPedido()">Realizar mi pedido</button></div>
+<div class="panel"><h3>Atención por WhatsApp</h3><p>Estamos disponibles para ayudarte con tu compra.</p><button class="verde" onclick="irWhatsApp()">Escribir por WhatsApp</button></div>
+</div>
+</section>
+
+<footer><strong>ZR · Prenda de vestir</strong><p>Moda, cuidado personal y fragancias para ti.</p><small>© <span id="anio"></span> Todos los derechos reservados.</small></footer>
+
+<a class="whatsapp-fijo" href="#" onclick="irWhatsApp();return false" aria-label="Contactar por WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.45.5.5 7.42.5 15.96c0 2.73.72 5.4 2.08 7.76L.4 31.5l7.98-2.1a15.5 15.5 0 0 0 7.61 1.98h.01c8.54 0 15.5-6.95 15.5-15.49A15.4 15.4 0 0 0 16 .5zm0 28.25h-.01a12.8 12.8 0 0 1-6.52-1.78l-.47-.28-4.74 1.24 1.27-4.62-.31-.48a12.75 12.75 0 1 1 10.78 5.92zm7-9.55c-.38-.19-2.22-1.1-2.57-1.22-.34-.13-.59-.19-.84.19-.25.38-.97 1.22-1.19 1.47-.22.25-.44.28-.81.09-.38-.19-1.59-.59-3.03-1.87-1.12-1-1.88-2.23-2.1-2.6-.22-.38-.02-.58.17-.77.17-.17.38-.44.56-.66.19-.22.25-.38.38-.63.12-.25.06-.47-.03-.66-.1-.19-.84-2.03-1.16-2.78-.3-.72-.61-.62-.84-.63h-.72c-.25 0-.66.09-1 .47-.34.38-1.31 1.28-1.31 3.13s1.34 3.63 1.53 3.88c.19.25 2.63 4.01 6.37 5.62.89.38 1.58.61 2.12.78.89.28 1.7.24 2.34.15.71-.11 2.22-.91 2.53-1.78.31-.88.31-1.63.22-1.78-.09-.16-.34-.25-.72-.44z"/></svg>
+</a>
+
+<!-- FORMULARIO DE COMPRA -->
+<div class="modal-fondo" id="modalPedido">
+<div class="modal">
+<div class="modal-cabecera"><h2>Completa tu pedido</h2><button class="cerrar" onclick="cerrarModal('modalPedido')">×</button></div>
+<p>Déjanos tus datos para registrar tu compra.</p>
+<form id="formPedido">
+<div class="formulario">
+<div class="campo"><label>Nombre completo *</label><input name="nombre" required></div>
+<div class="campo"><label>Teléfono / WhatsApp *</label><input name="telefono" type="tel" required></div>
+<div class="campo"><label>Ciudad o zona *</label><input name="ciudad" required></div>
+<div class="campo"><label>Forma de entrega *</label><select name="entrega" required><option value="">Seleccionar</option><option>Delivery</option><option>Recojo en punto acordado</option></select></div>
+<div class="campo"><label>Producto *</label><input id="productoPedido" name="producto" required></div>
+<div class="campo"><label>Talla</label><select name="talla"><option>No aplica</option><option>M</option><option>G</option><option>GG</option><option>XL</option><option>Consultar</option></select></div>
+<div class="campo"><label>Cantidad *</label><input name="cantidad" type="number" min="1" value="1" required></div>
+<div class="campo"><label>Forma de pago</label><select name="pago"><option>Coordinar por WhatsApp</option><option>Efectivo</option><option>Transferencia</option></select></div>
+<div class="campo completo"><label>Detalle adicional</label><textarea name="detalle" rows="3"></textarea></div>
+</div>
+<button class="enviar" type="submit">Enviar mi pedido</button>
+<p id="estadoPedido" aria-live="polite"></p>
+</form>
+</div>
+</div>
+
+<!-- CARRITO -->
+<div class="modal-fondo" id="modalCarrito">
+<div class="modal">
+<div class="modal-cabecera"><h2>Mi carrito</h2><button class="cerrar" onclick="cerrarModal('modalCarrito')">×</button></div>
+<div id="contenidoCarrito" class="lista-carrito"></div>
+<div class="fila"><b>Total estimado</b><b class="precio" id="totalCarrito">Bs 0</b></div>
+<button class="enviar" onclick="continuarCompra()">Continuar con mi compra</button>
+</div>
+</div>
+
+<script>
+// ================= CONFIGURA TUS DATOS AQUÍ =================
+const WHATSAPP_NUMBER = "59174474016";
+const GOOGLE_SCRIPT_URL = "";
+// ============================================================
+
+// IMÁGENES DE VESTIDOS
+const fotosRopa=[
+["imagen1.jpg","imagen2.jpg"],
+["imagen3.jpg","imagen4.jpg","imagen5.jpg"],
+["imagen6.jpg","imagen7.jpg","imagen03.jpg"],
+["imagen8.jpg","imagen9.jpg","imagen10.jpg"],
+["imagen14.jpg","imagen15.jpg","imagen16.jpg"],
+["imagen17.jpg","imagen18.jpg"],
+["imagen11.jpg","imagen12.jpg","imagen13.jpg"],
+["imagen19.jpg","imagen20.jpg","imagen21.jpg"],
+["imagen22.jpg","imagen23.jpg","imagen24.jpg"],
+["imagen25.jpg","imagen26.jpg","imagen27.jpg","imagen28.jpg","imagen29.jpg","imagen30.jpg","imagen31.jpg"],
+["imagen32.jpg","imagen33.jpg","imagen34.jpg","imagen35.jpg"],
+["imagen36.jpg","imagen37.jpg"],
+["imagen36.jpg","imagen37.jpg"],
+["imagen38.jpg","imagen39.jpg"],
+["imagen40.jpg","imagen41.jpg"],
+["imagen42.jpg","imagen43.jpg"]
+];
+
+const nombresRopa=["Vestido con bolsillos","Vestido largo elegante","Chaleco de Tricot elegante","Falda Midi con bolsillos frontales","Vestido casual","Enterizo elegante","Vestido Elegante Midi ","Vestido largo elegante ","Vestido Midi","Vestido de Oficina","Vestido Especial","Vestido Casual Chic","Vestido Elegante","Vestido Fresco","Vestido Clásico"];
+const preciosRopa=[230,240,150,115,200,245,230,225,175,230,200,260,185,240,170,215];
+
+
+// COLORES DIFERENTES PARA CADA VESTIDO
+const coloresRopa=[
+"Marrón, verde militar, beige, azul marino , guindo",
+"Rojo-Negro-Marrón <br>Tela: Sensorial marrante<br>Industria brasilera ",
+"Amarillo, celeste bebe, rosa bebe, azul marino, negro, blanco, terracota, marrón, beige, 2 x 290Bs 3 x 420Bs<br>Industria brasilera",
+"Negro-Plomo-Caramelo <br>tela sastre <br>Industria brasilera",
+" Negro, marrón, moca  mouse <br>tela: Ribana canelada<br>Industria brasilera",
+"Rojo- Azul marino(L), Marrón-Terracota-Azul Jeasn(XL), Azúl Jeans (M).<br>tela: crepé Duna bambula<br>Industria brasilera",
+" Blanco-Celeste bebe(XL), Caramelo-Rosa(L).<br>Industria brasilera",
+" Rojo-Amarillo-Celeste bebe,<br>Tela: Duna Crepé <br>Industria brasilera",
+"Amarillo, blanco y coral",
+"Negro, azul y verde botella",
+"Gris, beige y azul marino",
+"Morado, vino y negro",
+"Rosa palo, crema y café",
+"Negro, rojo y champagne",
+"Turquesa, blanco y coral",
+"Azul marino, verde y vino"
+];
+
+// TALLAS DIFERENTES PARA CADA VESTIDO
+const tallasRopa=[
+"M-G-GG",
+"(42)-(40)",
+"L",
+"(42)",
+"M-G",
+"L-XL-M",
+"XL-L",
+"(40-44),tallas unicas",
+"M · G",
+"G · GG · XL",
+"M · G · GG",
+"M · G",
+"G · GG",
+"M · G · GG · XL",
+"M · GG · XL",
+"M · G · GG"
+];
+
+// CREAR PRODUCTOS CON SUS COLORES Y TALLAS
+const ropa=nombresRopa.map((nombre,i)=>({
+nombre,
+precio:preciosRopa[i],
+tallas:tallasRopa[i],
+fotos:fotosRopa[i],
+tipo:"ropa",
+descripcion:"Colores disponibles: "+coloresRopa[i]
+}));
+
+
+// JABONES
+const jabones=[
+{nombre:"Jabón de Lavanda",precio:30,fotos:["imagen1.jpg","imagen2.jpg"],descripcion:"Colores disponibles: Lila y blanco.",tipo:"jabón"},
+{nombre:"Jabón de Carbón Activado",precio:30,fotos:["imagen2.jpg","imagen1.jpg"],descripcion:"Colores disponibles: Negro y gris.",tipo:"jabón"},
+{nombre:"Jabón de Rosa Mosqueta",precio:28,fotos:["imagen1.jpg","imagen2.jpg"],descripcion:"Colores disponibles: Rosa y crema.",tipo:"jabón"},
+{nombre:"Jabón de Avena y Miel",precio:25,fotos:["imagen2.jpg","imagen1.jpg"],descripcion:"Colores disponibles: Beige y amarillo miel.",tipo:"jabón"}
+];
+
+// PERFUMES
+const perfumes=[
+{nombre:"Perfume Rosa Intensa",precio:85,fotos:["imagen1.jpg","imagen2.jpg"],descripcion:"Colores disponibles: Rosado y transparente.",tipo:"perfume"},
+{nombre:"Perfume Dulce Vainilla",precio:90,fotos:["imagen2.jpg","imagen1.jpg"],descripcion:"Colores disponibles: Dorado y crema.",tipo:"perfume"},
+{nombre:"Perfume Cítrico Verano",precio:80,fotos:["imagen1.jpg","imagen2.jpg"],descripcion:"Colores disponibles: Amarillo y verde.",tipo:"perfume"},
+{nombre:"Perfume Amaderado Nocturno",precio:95,fotos:["imagen2.jpg","imagen1.jpg"],descripcion:"Colores disponibles: Negro y ámbar.",tipo:"perfume"}
+];
+
+let carrito=[];
+
+function crearTarjeta(p){
+const src=p.fotos[0];
+const fotos=p.fotos.length>1?`data-fotos="${p.fotos.join(",")}"`:"";
+return `<article class="producto"><div class="foto"><img ${fotos} src="${src}" alt="${p.nombre}" loading="lazy"><label>${p.tipo==="ropa"?"Colección":p.tipo==="jabón"?"Cuidado diario":"Fragancia"}</label></div><div class="info"><h3>${p.nombre}</h3><p>${p.descripcion}</p>${p.tallas?`<div class="tallas">Tallas: <b>${p.tallas}</b></div>`:""}<div class="fila"><span class="precio">Bs ${p.precio}</span><button class="agregar" onclick="agregarCarrito('${p.nombre.replace(/'/g,"\\'")}',${p.precio})">Agregar</button></div></div></article>`;
+}
+
+document.getElementById("ropa").innerHTML=ropa.map(crearTarjeta).join("");
+document.getElementById("jabonesLista").innerHTML=jabones.map(crearTarjeta).join("");
+document.getElementById("perfumesLista").innerHTML=perfumes.map(crearTarjeta).join("");
+
+document.querySelectorAll("img[data-fotos]").forEach(img=>{
+const lista=img.dataset.fotos.split(",");
+let i=0;
+setInterval(()=>{
+i=(i+1)%lista.length;
+img.style.opacity=".2";
+setTimeout(()=>{
+img.src=lista[i];
+img.style.opacity="1";
+},180);
+},2800);
+});
+
+function agregarCarrito(nombre,precio){
+let p=carrito.find(x=>x.nombre===nombre);
+if(p)p.cantidad++;
+else carrito.push({nombre,precio,cantidad:1});
+actualizarCarrito();
+}
+
+function actualizarCarrito(){
+document.getElementById("contador").textContent=carrito.reduce((s,p)=>s+p.cantidad,0);
+document.getElementById("contenidoCarrito").innerHTML=carrito.length?carrito.map((p,i)=>`<div class="linea-carrito"><span>${p.nombre} × ${p.cantidad}</span><b>Bs ${p.precio*p.cantidad} <button onclick="quitar(${i})">×</button></b></div>`).join(""):"Tu carrito está vacío.";
+document.getElementById("totalCarrito").textContent="Bs "+carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+}
+
+function quitar(i){
+carrito.splice(i,1);
+actualizarCarrito();
+}
+
+function abrirCarrito(){
+actualizarCarrito();
+document.getElementById("modalCarrito").classList.add("abierto");
+}
+
+function abrirPedido(){
+document.getElementById("modalPedido").classList.add("abierto");
+}
+
+function cerrarModal(id){
+document.getElementById(id).classList.remove("abierto");
+}
+
+function continuarCompra(){
+if(!carrito.length){
+alert("Agrega productos al carrito primero.");
+return;
+}
+document.getElementById("productoPedido").value=carrito.map(p=>p.nombre+" x"+p.cantidad).join(", ")+" | Total Bs "+carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+cerrarModal("modalCarrito");
+abrirPedido();
+}
+
+function irWhatsApp(){
+const numero=WHATSAPP_NUMBER;
+if(!numero||numero==="5917000000"){
+alert("Configura tu número de WhatsApp en el código.");
+return;
+}
+window.open("https://wa.me/"+numero+"?text="+encodeURIComponent("Hola, quiero información sobre la venta de los vestidos y otros"),"_blank");
+}
+
+document.getElementById("formPedido").addEventListener("submit",async function(e){
+e.preventDefault();
+const datos=Object.fromEntries(new FormData(this).entries());
+datos.fecha=new Date().toLocaleString("es-BO");
+datos.total_estimado=carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+
+const mensaje=`Hola, quiero hacer un pedido:
+Nombre: ${datos.nombre}
+Teléfono: ${datos.telefono}
+Ciudad: ${datos.ciudad}
+Entrega: ${datos.entrega}
+Producto: ${datos.producto}
+Talla: ${datos.talla}
+Cantidad: ${datos.cantidad}
+Pago: ${datos.pago}
+Detalle: ${datos.detalle||"Sin detalle"}`;
+
+const estado=document.getElementById("estadoPedido");
+
+if(GOOGLE_SCRIPT_URL){
+try{
+await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(datos)});
+estado.textContent="Pedido enviado para registro. Se abrirá WhatsApp para confirmar.";
+}catch(error){
+estado.textContent="No se pudo registrar en Sheets. Se abrirá WhatsApp para continuar.";
+}
+}else{
+estado.textContent="Falta conectar Google Sheets. Se abrirá WhatsApp para confirmar.";
+}
+
+if(WHATSAPP_NUMBER&&WHATSAPP_NUMBER!=="5917000000"){
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(mensaje),"_blank");
+}
+
+carrito=[];
+actualizarCarrito();
+});
+
+document.getElementById("anio").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
