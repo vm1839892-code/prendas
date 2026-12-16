@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -93,14 +92,14 @@ footer strong{color:#e4bd67;font:bold 23px Georgia}
 <div class="hero-contenido">
 <div class="etiqueta">✦ VENTA DE VESTIR</div>
 <h1>Prendas de vestir, jabones y perfumes pensados para ti</h1>
-<p>Prendas de vestir en tallas M, G y GG, todas amplias y cómodas. Además, jabones artesanales y perfumes que acompañan tu día.</p>
+<p>"Prendas diseñadas para realzar tu figura y acompañarte en cada ocasión especial."</p>
 <a class="boton-vino" href="#vestidos">Ver los vestidos</a>
 <button class="verde" onclick="abrirPedido()">Pedir por WhatsApp</button>
 </div>
 </section>
 
 <section id="vestidos">
-<div class="encabezado"><span>COLECCIÓN DE VESTIDOS</span><h2>Encuentra tu estilo favorito</h2><p>Descubre nuestros modelos. Las fotos cambian automáticamente para mostrar distintas imágenes de cada prenda.</p></div>
+<div class="encabezado"><span>COLECCIÓN DE VESTIDOS</span><h2>Encuentra tu estilo favorito</h2><p>Descubre nuestros modelos."Encuentra el modelo  ideal para ti: prendas amplias, cómodas y con toda la elegancia que buscas." </p></div>
 <div class="productos" id="ropa"></div>
 <div class="centrado"><button class="verde" onclick="abrirPedido()">Consultar tallas por WhatsApp</button> <button class="boton-vino" onclick="abrirCarrito()">Ver mi carrito</button></div>
 </section>
@@ -188,8 +187,8 @@ const fotosRopa=[
 ["imagen42.jpg","imagen43.jpg"]
 ];
 
-const nombresRopa=["Vestido con bolsillos","Vestido largo elegante","Chaleco de Tricot elegante","Falda Midi con bolsillos frontales","Vestido casual","Enterizo elegante","Vestido Elegante Midi ","Vestido largo elegante ","Vestido Midi","Vestido de Oficina","Vestido Especial","Vestido Casual Chic","Vestido Elegante","Vestido Fresco","Vestido Clásico"];
-const preciosRopa=[230,240,150,115,200,245,230,225,175,230,200,260,185,240,170,215];
+const nombresRopa=["Vestido con bolsillos","Vestido largo elegante","Chaleco de Tricot elegante","Falda Midi con bolsillos frontales","Vestido casual","Enterizo elegante","Vestido Elegante Midi ","Vestido largo elegante ","Enterizo de paltalona elegante","Vestido longo elegante con forro interno con elástico en la cintura","Vestido elegante largo, con forro interno.","Kimono Capa elegante de Tricot.","Vestido Elegante","Vestido Fresco","Vestido Clásico"];
+const preciosRopa=[230,240,150,115,200,245,230,225,240,200, 200 , 110,185,240,170,215];
 
 
 // COLORES DIFERENTES PARA CADA VESTIDO
@@ -197,35 +196,35 @@ const coloresRopa=[
 "Marrón, verde militar, beige, azul marino , guindo",
 "Rojo-Negro-Marrón <br>Tela: Sensorial marrante<br>Industria brasilera ",
 "Amarillo, celeste bebe, rosa bebe, azul marino, negro, blanco, terracota, marrón, beige, 2 x 290Bs 3 x 420Bs<br>Industria brasilera",
-"Negro-Plomo-Caramelo <br>tela sastre <br>Industria brasilera",
+"Negro-Plomo-Caramelo <br>tela:sastre <br>Industria brasilera",
 " Negro, marrón, moca  mouse <br>tela: Ribana canelada<br>Industria brasilera",
 "Rojo- Azul marino(L), Marrón-Terracota-Azul Jeasn(XL), Azúl Jeans (M).<br>tela: crepé Duna bambula<br>Industria brasilera",
 " Blanco-Celeste bebe(XL), Caramelo-Rosa(L).<br>Industria brasilera",
 " Rojo-Amarillo-Celeste bebe,<br>Tela: Duna Crepé <br>Industria brasilera",
-"Amarillo, blanco y coral",
-"Negro, azul y verde botella",
-"Gris, beige y azul marino",
-"Morado, vino y negro",
+"Negro, Vino, Azul marino<br>Tela: Duna Crepé <br>Industria brasilera ",
+" Amarillo-Rojo-Negro-Caramelo (M)<br>Rojo-Azuo marino-Marrón-Azul Royal (L)<br>Verde Menta-Caramelo-Estampado verde-Estampado caramelo-floreado-Amarillo-Celeste bebe-Verde (XL)<br>Verde estampado-Negro-Azul marino (XXL)<br>tela: Duna Crepé Premium<br>Industria Brasilera",
+" Amarillo(L)<br>erracota, verde, (M).<br>tela: Laíse.<br>Industria Brasilera ",
+"Terracota, Caramelo y Vino.<br>Indústria Brasileira",
 "Rosa palo, crema y café",
 "Negro, rojo y champagne",
 "Turquesa, blanco y coral",
 "Azul marino, verde y vino"
 ];
 
-// TALLAS DIFERENTES PARA CADA VESTIDO
+// TALLAS DIFERENTES PARA CADA VESTIDO (Vacío "" donde ya están arriba en los colores)
 const tallasRopa=[
 "M-G-GG",
 "(42)-(40)",
 "L",
 "(42)",
 "M-G",
-"L-XL-M",
-"XL-L",
+"",
+"",
 "(40-44),tallas unicas",
-"M · G",
-"G · GG · XL",
-"M · G · GG",
-"M · G",
+" única viste (40-44)",
+"",
+"",
+"Unico",
 "G · GG",
 "M · G · GG · XL",
 "M · GG · XL",
