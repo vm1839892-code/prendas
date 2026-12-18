@@ -30,13 +30,22 @@ nav a:hover{color:var(--vino)}
 nav button,.verde{background:var(--verde);border:0;border-radius:30px;padding:13px 20px;font-weight:bold;color:#073a20}
 .carrito{background:none;border:0;font-weight:bold;font-size:16px}
 
+/* PROMO NEÓN CENTRADA A LA DERECHA DEL BANNER */
+.promo-neon-wrap{position:absolute;right:32px;top:50%;transform:translateY(-50%);z-index:3;max-width:295px;width:min(295px,calc(100% - 40px));background:rgba(18,8,13,.86);backdrop-filter:blur(10px);border:2px solid #ffbe2e;border-radius:20px;padding:18px 20px;overflow:hidden;box-shadow:0 0 22px #ff2a8566,0 0 36px #ffbe2e38,0 14px 30px #00000066}
+.promo-neon-box{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;text-align:left;position:relative;z-index:2}
+.promo-neon-badge{background:#ff2a85;color:#ffffff;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;padding:5px 12px;border-radius:20px;box-shadow:0 0 10px #ff2a85,0 0 20px #ff2a85;animation:pulsoBadge 1.6s infinite alternate;white-space:nowrap}
+.promo-neon-texto{color:#fff9e6;font-weight:600;font-size:15px;line-height:1.45;letter-spacing:.25px;text-shadow:0 0 8px #ffbe2e,0 0 16px #ff2a85;animation:brilloNeon 2s infinite alternate}
+.promo-neon-texto strong{color:#ffe066;font-size:17px;text-shadow:0 0 10px #ffe066,0 0 22px #ff9900}
+@keyframes brilloNeon{0%{filter:brightness(1)}100%{filter:brightness(1.18)}}
+@keyframes pulsoBadge{0%{box-shadow:0 0 8px #ff2a85,0 0 16px #ff2a85}100%{box-shadow:0 0 14px #ffe066,0 0 26px #ff2a85}}
+
 .hero{position:relative;min-height:560px;overflow:hidden;display:flex;align-items:center;color:white;background:#201613}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#1a100ed9 0%,#1a100e8c 55%,#1a100e40 100%);z-index:1}
-.hero-contenido{position:relative;z-index:2;max-width:1150px;margin:auto;padding:65px 24px;width:100%}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#1a100ee6 0%,#1a100e99 48%,#1a100e52 100%);z-index:1}
+.hero-contenido{position:relative;z-index:2;max-width:1150px;margin:auto;padding:65px 350px 65px 24px;width:100%}
 .etiqueta{color:#e5bd59;letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font:700 clamp(40px,6vw,68px)/1.05 'Playfair Display',Georgia,serif;max-width:700px;margin:18px 0}
-.hero p{font-size:16px;line-height:1.75;max-width:600px;letter-spacing:.25px}
+h1{font:700 clamp(38px,5.2vw,64px)/1.05 'Playfair Display',Georgia,serif;max-width:650px;margin:18px 0}
+.hero p{font-size:16px;line-height:1.75;max-width:580px;letter-spacing:.25px}
 .boton-vino{background:var(--vino);color:white;border:0;border-radius:30px;padding:14px 22px;font-weight:bold;text-decoration:none;display:inline-block}
 .hero .verde{margin-left:8px}
 
@@ -110,6 +119,9 @@ footer strong{color:#e4bd67;font:700 23px 'Playfair Display',Georgia,serif}
 .enviar{width:100%;padding:15px;background:var(--vino);color:white;border:0;border-radius:25px;font-weight:bold;margin-top:17px}
 .lista-carrito{padding:15px 0;border-top:1px solid #eadfd2}
 .linea-carrito{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}
+.resumen-carrito{margin-top:10px;padding-top:10px;border-top:1px dashed #dfd2c6;font-size:14px}
+.descuento-texto{color:#176b39;font-weight:600;margin-top:4px}
+.resumen-pedido{margin:10px 0 0;padding:10px 12px;background:#fbf8f2;border:1px solid #eadfd2;border-radius:10px;font-size:13px;color:#5e4c3f}
 
 @media(max-width:900px){
 .productos{grid-template-columns:repeat(2,1fr)}
@@ -118,6 +130,9 @@ footer strong{color:#e4bd67;font:700 23px 'Playfair Display',Georgia,serif}
 .video-seccion{aspect-ratio:16/10;min-height:250px;max-height:420px}
 nav a{margin:0 5px}
 .logo-circulo{width:142px;height:142px;margin-bottom:-68px}
+.hero{flex-direction:column;align-items:flex-start}
+.hero-contenido{padding:50px 24px 20px}
+.promo-neon-wrap{position:relative;right:auto;top:auto;transform:none;max-width:460px;width:calc(100% - 48px);margin:0 24px 44px}
 }
 @media(max-width:600px){
 nav{flex-wrap:wrap;padding:10px 14px}
@@ -128,7 +143,8 @@ nav{flex-wrap:wrap;padding:10px 14px}
 nav .enlaces{order:3;width:100%;text-align:center;margin-top:10px}
 nav a{font-size:12px;margin:0 5px}
 .hero{min-height:480px}
-.hero-contenido{padding:50px 20px}
+.hero-contenido{padding:46px 20px 16px}
+.promo-neon-wrap{width:calc(100% - 40px);margin:0 20px 36px;padding:14px 16px}
 .productos{gap:10px;grid-template-columns:1fr 1fr}
 .video-seccion{aspect-ratio:4/3;min-height:220px;max-height:340px}
 .video-info{padding:18px}
@@ -180,6 +196,13 @@ nav a{font-size:12px;margin:0 5px}
 <a class="boton-vino" href="#vestidos">Ver los vestidos</a>
 <button class="verde" onclick="abrirPedido()">Pedir por WhatsApp</button>
 </div>
+
+<div class="promo-neon-wrap" role="region" aria-label="Promoción especial">
+<div class="promo-neon-box">
+<span class="promo-neon-badge">⚡ Promo Especial</span>
+<span class="promo-neon-texto">Compra mayor a <strong>300 Bs</strong> tienes el <strong>10% de descuento</strong></span>
+</div>
+</div>
 </section>
 
 <section id="vestidos">
@@ -208,7 +231,7 @@ nav a{font-size:12px;margin:0 5px}
 <!-- VIDEO DE JABONES AL LADO DEL QUINTO PRODUCTO -->
 <div class="video-seccion en-grid">
 <video controls autoplay muted loop playsinline poster="imagen1.jpg">
-<source src="premium.mp4" ="video/mp4">
+<source src="premium.mp4" type="video/mp4">
 </video>
 <div class="video-info">
 <span>Video destacado</span>
@@ -218,27 +241,6 @@ nav a{font-size:12px;margin:0 5px}
 </div>
 </div>
 </section>
-
-<!--
-<section id="perfumes">
-<div class="encabezado">
-<span>PERFUMES</span>
-<h2>Fragancias que duran todo el día</h2>
-<p>Desde aromas florales y frescos hasta notas dulces y amaderadas.</p>
-</div>
-<div class="productos" id="perfumesLista"></div>
-<div class="video-seccion">
-<video controls autoplay muted loop playsinline poster="imagen2.jpg">
-<source src="video-perfumes.mp4" type="video/mp4">
-</video>
-<div class="video-info">
-<span>Video destacado</span>
-<h3>Descubre nuestras fragancias</h3>
-<p>Aromas exclusivos que te acompañan en cada momento especial.</p>
-</div>
-</div>
-</section>
--->
 
 <section class="fondo-crema" id="contacto">
 <div class="encabezado">
@@ -273,7 +275,7 @@ Facebook
 </section>
 
 <footer>
-<strong>ZR · Prenda de vestir</strong>
+<strong>ZUZU · Prenda de vestir</strong>
 <p>Moda, cuidado personal y fragancias para ti.</p>
 <div class="redes-sociales">
 <a class="red-btn" href="https://www.tiktok.com/@TU_USUARIO" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
@@ -309,10 +311,11 @@ Facebook
 <div class="campo completo"><label>Dirección *</label><input name="direccion" required></div>
 <div class="campo"><label>Producto *</label><input id="productoPedido" name="producto" required></div>
 <div class="campo"><label>Talla</label><select name="talla"><option>No aplica</option><option>M</option><option>L</option><option>XL</option><option>Consultar</option></select></div>
-<div class="campo"><label>Cantidad *</label><input name="cantidad" type="number" min="1" value="1" required></div>
+<div class="campo"><label>Cantidad *</label><input id="cantidadPedido" name="cantidad" type="number" min="1" value="1" required></div>
 <div class="campo"><label>Forma de pago</label><select name="pago"><option>Coordinar por WhatsApp</option><option>Efectivo</option><option>Transferencia</option></select></div>
 <div class="campo completo"><label>Detalle adicional</label><textarea name="detalle" rows="3"></textarea></div>
 </div>
+<div class="resumen-pedido" id="resumenPedido">Sin productos en el carrito. Escribe tu producto o agrega al carrito.</div>
 <button class="enviar" type="submit">Enviar mi pedido</button>
 <p id="estadoPedido" aria-live="polite"></p>
 </form>
@@ -327,17 +330,23 @@ Facebook
 <button class="cerrar" onclick="cerrarModal('modalCarrito')">×</button>
 </div>
 <div id="contenidoCarrito" class="lista-carrito"></div>
-<div class="fila"><b>Total estimado</b><b class="precio" id="totalCarrito">Bs 0</b></div>
+<div class="resumen-carrito">
+<div class="fila"><span>Subtotal</span><span id="subtotalCarrito">Bs 0</span></div>
+<div class="fila descuento-texto" id="filaDescuentoCarrito" style="display:none"><span>Descuento (10% por compra &gt; 300 Bs)</span><span id="descuentoCarrito">-Bs 0</span></div>
+<div class="fila" style="margin-top:6px"><b>Total estimado</b><b class="precio" id="totalCarrito">Bs 0</b></div>
+</div>
 <button class="enviar" onclick="continuarCompra()">Continuar con mi compra</button>
 </div>
 </div>
 
 <script>
 // CONFIGURACIÓN
-const WHATSAPP_NUMBER="59177509865";
+const WHATSAPP_NUMBER="59177617005";
 const GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/AKfycbxoRr8jLJKjIrJFmHu8DcENe3DKh0dEKkYraVoEUiEGYdsrNaO3wmrUWVQzugPsrBTU/exec";
 const VIDEO_VESTIDOS="vestidos.mp4";
 const POSTER_VESTIDOS="imagen14.jpg";
+const UMBRAL_DESCUENTO=300;
+const PORCENTAJE_DESCUENTO=0.10;
 
 // IMÁGENES DE VESTIDOS
 const fotosRopa=[
@@ -400,7 +409,6 @@ tipo:"ropa",
 descripcion:"Colores disponibles: "+coloresRopa[i]
 }));
 
-// CINCO JABONES: coloca jabon1.jpg hasta jabon5.jpg junto al HTML
 // JABONES
 const jabones=[
 {
@@ -440,48 +448,50 @@ tipo:"jabón"
 }
 ];
 
-// PERFUMES
-/*
-const perfumes=[
-{
-nombre:"Perfume Rosa Intensa",
-precio:85,
-fotos:["perfume1.jpg"],
-descripcion:"Una fragancia floral y delicada, ideal para acompañarte en ocasiones especiales.",
-tipo:"perfume"
-},
-{
-nombre:"Perfume Dulce Vainilla",
-precio:90,
-fotos:["perfume2.jpg"],
-descripcion:"Un aroma dulce y agradable para quienes disfrutan de las fragancias cálidas.",
-tipo:"perfume"
-},
-{
-nombre:"Perfume Cítrico Verano",
-precio:80,
-fotos:["perfume3.jpg"],
-descripcion:"Una fragancia fresca y ligera, perfecta para acompañar tus actividades diarias.",
-tipo:"perfume"
-},
-{
-nombre:"Perfume Amaderado Nocturno",
-precio:95,
-fotos:["perfume4.jpg"],
-descripcion:"Un aroma intenso y elegante para destacar en momentos especiales.",
-tipo:"perfume"
-},
-{
-nombre:"Quinto Perfume",
-precio:90,
-fotos:["perfume5.jpg"],
-descripcion:"Una fragancia especial para complementar tu estilo y personalidad.",
-tipo:"perfume"
-}
-];
-*/
 let carrito=[];
 let temporizadorCierreForm=null;
+
+function calcularTotalesCarrito(){
+const subtotal=carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+const cantidadTotal=carrito.reduce((s,p)=>s+p.cantidad,0);
+const aplicaDescuento=subtotal>UMBRAL_DESCUENTO;
+const descuento=aplicaDescuento?Math.round(subtotal*PORCENTAJE_DESCUENTO):0;
+const total=subtotal-descuento;
+return {subtotal,cantidadTotal,aplicaDescuento,descuento,total};
+}
+
+function resumenTextoCarrito(){
+const {subtotal,cantidadTotal,aplicaDescuento,descuento,total}=calcularTotalesCarrito();
+const items=carrito.map(p=>`${p.nombre} x${p.cantidad}`).join(", ");
+if(aplicaDescuento){
+return `${items} | Subtotal Bs ${subtotal} | Desc. 10% (-Bs ${descuento}) | Total Bs ${total}`;
+}
+return `${items} | Total Bs ${total}`;
+}
+
+function sincronizarFormularioConCarrito(forzarDesdeCarrito=false){
+const campoProducto=document.getElementById("productoPedido");
+const campoCantidad=document.getElementById("cantidadPedido");
+const resumenEl=document.getElementById("resumenPedido");
+if(!campoProducto||!campoCantidad||!resumenEl)return;
+
+if(carrito.length){
+const {subtotal,cantidadTotal,aplicaDescuento,descuento,total}=calcularTotalesCarrito();
+if(forzarDesdeCarrito||!campoProducto.dataset.editadoManual){
+campoProducto.value=resumenTextoCarrito();
+campoCantidad.value=cantidadTotal;
+}
+resumenEl.innerHTML=aplicaDescuento
+?`<b>Carrito (${cantidadTotal}):</b> Subtotal Bs ${subtotal} · <span class="descuento-texto">10% desc. (-Bs ${descuento})</span> · <b>Total: Bs ${total}</b>`
+:`<b>Carrito (${cantidadTotal}):</b> Total estimado Bs ${total} (compra &gt; 300 Bs tiene 10% de descuento).`;
+}else{
+if(forzarDesdeCarrito){
+campoProducto.value="";
+campoCantidad.value=1;
+}
+resumenEl.textContent="Sin productos en el carrito. Escribe tu producto o agrega al carrito.";
+}
+}
 
 function crearTarjeta(p){
 const src=p.fotos[0];
@@ -524,7 +534,6 @@ return tarjeta;
 
 document.getElementById("ropa").innerHTML=htmlRopa;
 document.getElementById("jabonesLista").innerHTML=jabones.map(crearTarjeta).join("");
-// document.getElementById("perfumesLista").innerHTML=perfumes.map(crearTarjeta).join("");
 
 // CAMBIO AUTOMÁTICO DE FOTOS
 document.querySelectorAll("img[data-fotos]").forEach(img=>{
@@ -540,6 +549,10 @@ img.style.opacity="1";
 },2800);
 });
 
+document.getElementById("productoPedido").addEventListener("input",function(){
+this.dataset.editadoManual=this.value.trim()!==""?"1":"";
+});
+
 // CARRITO
 function agregarCarrito(nombre,precio){
 let p=carrito.find(x=>x.nombre===nombre);
@@ -549,11 +562,21 @@ actualizarCarrito();
 }
 
 function actualizarCarrito(){
-document.getElementById("contador").textContent=carrito.reduce((s,p)=>s+p.cantidad,0);
+const {subtotal,cantidadTotal,aplicaDescuento,descuento,total}=calcularTotalesCarrito();
+document.getElementById("contador").textContent=cantidadTotal;
 document.getElementById("contenidoCarrito").innerHTML=carrito.length?
 carrito.map((p,i)=>`<div class="linea-carrito"><span>${p.nombre} × ${p.cantidad}</span><b>Bs ${p.precio*p.cantidad} <button onclick="quitar(${i})">×</button></b></div>`).join("")
 :"Tu carrito está vacío.";
-document.getElementById("totalCarrito").textContent="Bs "+carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+document.getElementById("subtotalCarrito").textContent="Bs "+subtotal;
+const filaDesc=document.getElementById("filaDescuentoCarrito");
+if(aplicaDescuento){
+filaDesc.style.display="flex";
+document.getElementById("descuentoCarrito").textContent="-Bs "+descuento;
+}else{
+filaDesc.style.display="none";
+}
+document.getElementById("totalCarrito").textContent="Bs "+total;
+sincronizarFormularioConCarrito(false);
 }
 
 function quitar(i){
@@ -569,6 +592,7 @@ document.getElementById("modalCarrito").classList.add("abierto");
 function abrirPedido(){
 if(temporizadorCierreForm){clearTimeout(temporizadorCierreForm);temporizadorCierreForm=null;}
 document.getElementById("estadoPedido").textContent="";
+sincronizarFormularioConCarrito(true);
 document.getElementById("modalPedido").classList.add("abierto");
 }
 
@@ -581,7 +605,6 @@ if(!carrito.length){
 alert("Agrega productos al carrito primero.");
 return;
 }
-document.getElementById("productoPedido").value=carrito.map(p=>p.nombre+" x"+p.cantidad).join(", ")+" | Total Bs "+carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
 cerrarModal("modalCarrito");
 abrirPedido();
 }
@@ -603,7 +626,13 @@ e.preventDefault();
 const formData=new FormData(this);
 const datos=Object.fromEntries(formData.entries());
 datos.fecha=new Date().toLocaleString("es-BO");
-datos.total_estimado=carrito.reduce((s,p)=>s+p.precio*p.cantidad,0);
+
+const totales=calcularTotalesCarrito();
+datos.subtotal_estimado=totales.subtotal;
+datos.descuento_estimado=totales.descuento;
+datos.total_estimado=totales.total;
+
+const lineaDescuento=totales.aplicaDescuento?`\nSubtotal: Bs ${totales.subtotal}\nDescuento (10%): -Bs ${totales.descuento}\nTotal estimado: Bs ${totales.total}`:(totales.subtotal?`\nTotal estimado: Bs ${totales.total}`:"");
 
 const mensaje=`Hola, quiero hacer un pedido:
 Nombre: ${datos.nombre}
@@ -613,7 +642,7 @@ Entrega: ${datos.entrega}
 Dirección: ${datos.direccion}
 Producto: ${datos.producto}
 Talla: ${datos.talla}
-Cantidad: ${datos.cantidad}
+Cantidad: ${datos.cantidad}${lineaDescuento}
 Pago: ${datos.pago}
 Detalle: ${datos.detalle||"Sin detalle"}`;
 
@@ -641,6 +670,7 @@ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(mensaje
 }
 
 carrito=[];
+document.getElementById("productoPedido").dataset.editadoManual="";
 actualizarCarrito();
 this.reset();
 
